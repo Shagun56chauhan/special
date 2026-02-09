@@ -96,6 +96,20 @@
             opacity: 1;
             transform: scale(1);
         }
+   .love-text {
+    text-align: right;
+    font-size: 1.5rem;
+    margin-top: 20px;
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity 0.1s ease;
+}
+
+.love-text.show {
+    opacity: 1;
+}
+
+
 
         /* laptop view */
         @media(min-width:768px) {
@@ -146,6 +160,9 @@
                 <img src="p5.jpeg">
                 <img src="p6.jpeg">
             </div>
+            <p class="love-text">
+    I LOVE YOU BABY ♾️🌑😘
+</p>
         </div>
     </div>
 
@@ -156,6 +173,7 @@
         const yesBtn = document.getElementById("yes");
         const music = document.getElementById("bgMusic");
         const photos = document.querySelectorAll(".grid img");
+        const loveText = document.querySelector(".love-text");
 
         noBtn.addEventListener("mouseover", () => {
             const x = Math.random() * (window.innerWidth - 100);
@@ -182,6 +200,11 @@
             });
             window.scrollTo({ top: 0 });
         });
+
+        setTimeout(() => {
+    loveText.classList.add("show");
+}, photos.length * 500 + 500);
+
     </script>
 
 </body>
