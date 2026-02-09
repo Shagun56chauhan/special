@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Valentine 💖</title>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff5f9e, #ff8dc7);
+           
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* overflow:hidden; */
+        }
+         /* page wrapper */
+        .page {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 30px 10px;
+        }
+
+
+        .box {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+             width: 100%;
+            max-width: 380px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        h1 {
+            color: #ff3366;
+        }
+
+        button {
+            padding: 12px 28px;
+            font-size: 16px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        #yes {
+            background: #ff3366;
+            color: white;
+        }
+
+        #no {
+            background: #ddd;
+            position: absolute;
+        }
+
+        .start-img {
+            width: 220px;
+            border-radius: 15px;
+            margin-top: 15px;
+        }
+
+        .result {
+            display: none;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .grid img {
+            width: 100%;
+            border-radius: 12px;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.6s ease;
+        }
+
+        .grid img.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+         /* laptop view */
+        @media(min-width:768px) {
+            .grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+
+        <audio id="bgMusic" loop>
+            <source src="music.mp3" type="audio/mpeg">
+        </audio>
+
+        <div class="box" id="questionBox">
+            <h1>Will you be my Valentine 💘</h1>
+            <img src="start.jpg" class="start-img">
+            <br>
+            <button id="yes">Yes ❤️</button>
+            <button id="no">No 😜</button>
+        </div>
+
+        <div class="box result" id="resultBox">
+            <h1>MUNUUUUUUU 💖</h1>
+            <p>
+                It’s been one year since we came into each other’s lives,<br>
+                and somehow you became my safe place without even trying.<br>
+                I’ve never opened up this easily, this quickly, with anyone before.<br><br>
+
+                With you, even silence feels nice.<br>
+                Everything feels calm, real, and warm.<br>
+                No pretending. No pressure. Just me being me.<br><br>
+
+                I don’t know what the future holds,<br>
+                but I know one thing for sure —<br>
+                I want you in it.<br>
+                Always stay with me 🤍
+            </p>
+
+            <div class="grid" id="photoGrid">
+                <img src="p1.jpg">
+                <img src="p2.jpeg">
+                <img src="p3.jpeg">
+                <img src="p4.jpeg">
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        const noBtn = document.getElementById("no");
+        const yesBtn = document.getElementById("yes");
+        const music = document.getElementById("bgMusic");
+        const photos = document.querySelectorAll(".grid img");
+
+        noBtn.addEventListener("mouseover", () => {
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+        });
+
+        yesBtn.addEventListener("click", () => {
+            document.getElementById("questionBox").style.display = "none";
+            document.getElementById("resultBox").style.display = "block";
+            music.play();
+
+            confetti({
+                particleCount: 200,
+                spread: 100,
+                origin: { y: 0.6 }
+            });
+
+            photos.forEach((img, index) => {
+                setTimeout(() => {
+                    img.classList.add("show");
+                }, index * 500);
+            });
+            window.scrollTo({ top: 0 });
+        });
+    </script>
+
+</body>
+
+</html>
